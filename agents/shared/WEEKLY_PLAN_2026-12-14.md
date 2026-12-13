@@ -34,6 +34,9 @@
 - ⚠️ **Demo не відбувається 3 тижні поспіль** (19.11, 28.11 → третій раз). Треба змінити сам формат, а не дату (§3).
 - ⚠️ **Хвіст KEV: 1 805 прострочених позицій.** Наш «реальний ризик» — не 29 нових CVE, а старі, які ніхто не закрив. Кластеризація мусить враховувати цей хвіст.
 - ⚠️ Workspace = symlink на **/Volumes/WorkDrive (USB)** — single point of failure для всього відділу (перевірити монтування перед кожним запуском).
+- 🔴 **ВІДКРИТО 13.12: «Lesson Author» падав 3 дні поспіль через модель, а не через логіку.** У трьох cron-ах (`Lesson Author`, `Learning Progress Check`, `Hakery Biznes publish`) стояв model override **`minimax-portal/MiniMax-M2.7`**, якого **немає** в `models.providers` → `model_not_found`; fallback-и падали на `ENOTFOUND api.minimax.io`. Через це черга W21 стояла з 1/6 три дні. **Виправлено** (див. «Ремонт 13.12» у шапці) + у промпт Lesson Author додано інструкцію про виклик інструментів у Code Mode (`exec(...)` як глобальна функція, **не** `tools.exec(...)`) — інакше агент падає з `ReferenceError: tools is not defined`.
+- ⚠️ **sec-notes push заблокований GitHub push protection** — у старому коміті `2f4e7f1` (_posts/2026-07-20-lesson-038-trufflehog-real-findings.md:593) лежить Stripe test secret. План опубліковано окремою гілкою поверх `origin/main` (`4c7cae3`), без переписування історії. **Секрет треба видалити з файлу** — інакше пуш гілки, що містить цей коміт, буде відхилено.
+- ⚠️ **Monthly Intel Review** падає з `model idle timeout` (не з model_not_found) — це вже інша проблема (час відповіді), зафіксовано як окремий блокер.
 
 ---
 
