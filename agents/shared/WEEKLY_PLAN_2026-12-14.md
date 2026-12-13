@@ -7,7 +7,7 @@
 **Автор:** Хранитель 📚 (cron 1bb37701-4c7b-4252-b142-ec38fb6d9036).
 **Дедлайн тижня:** неділя 20.12.2026 18:00 GMT+3.
 **Статус:** план **виконуваний** — черга `agents/queue/2026-12-14-w21/` створена (6 `.task`), daily cron «📚 Lesson Author» (09:20 Europe/Kiev) забирає task-файли по черзі. Розбір попереднього тижня — §0.
-**🔧 Ремонт 13.12:** «📚 Lesson Author» падав **`error (6x)`**, «📚 Learning Progress Check» — **`error (3x)`**. Причина: у job-ів був зафіксований **`minimax-portal/MiniMax-M2.7`, який не зареєстрований** у `models.providers` (`model_not_found`), а fallback-и падали на `ENOTFOUND api.minimax.io`. Переведено на **`minimax-portal/MiniMax-M3.1-Flash`** (`openclaw cron edit <id> --model …`), перевірку запуску виконано вручну. **До цього черга стояла 3 дні з 1/6 виконаних.** Створено генератор digest'ів `intel/digest/gen_kev_digest.py` — дайджест більше не залежить від мертвого NVD-фільтра.
+**🔧 Ремонт 13.12:** «📚 Lesson Author» падав **`error (6x)`**, «📚 Learning Progress Check» — **`error (3x)`**. Причина: у job-ів був зафіксований **`minimax-portal/MiniMax-M2.7`, який не зареєстрований** у `models.providers` (`model_not_found`), а fallback-и падали на `ENOTFOUND api.minimax.io`. Переведено на **`minimax-portal/MiniMax-M3.1-Flash`** (`openclaw cron edit <id> --model …`), перевірку запуску виконано вручну. **До цього черга стояла 3 дні з 1/6 виконаних.** ✅ **Фікс підтверджено о 20:14:** після перезапуску Lesson Author створив **lesson-114** (Радар, 60 КБ, усі секції: Мета / Що сталось / Розбір / ATT&CK / Sigma+Suricata / Лабораторія / Cross-refs / Висновок / Джерела) — **діри більше немає**, черга рухається. ⚠️ На момент цього запису technique-секція та `.done` для 02.radar ще дописуються тим самим run'ом. Створено генератор digest'ів `intel/digest/gen_kev_digest.py` — дайджест більше не залежить від мертвого NVD-фільтра.
 
 ---
 
@@ -123,7 +123,7 @@
 
 ## 5. 📊 Метрики прошлого тижня (оновлено 13.12)
 
-- **Lesson'ов сделано:** 6 из 6 запланированных (107–112, створено 23–25.11) — **але за 2 наступні тижні (30.11, 07.12) — 0 з 6**: черг не створено, планів немає. **Від початку W21 (10.12) — 1/6:** lesson-113 (Тень) закрито 10.12; решта 5 стояли 3 дні через поламані cron'и (див. §0) — **виправлено 13.12**
+- **Lesson'ов сделано:** 6 из 6 запланированных (107–112, створено 23–25.11) — **але за 2 наступні тижні (30.11, 07.12) — 0 з 6**: черг не створено, планів немає. **Від початку W21: 2/6** — lesson-113 (Тень, 10.12) + **lesson-114 (Радар, 20:14 після ремонту cron'а)**; решта 4 розбереться з 09:20
 - **Techniques:** 6 из 6 (секції в exploit-dev-workflow, osint-shodanx, asset-inventory-baseline, dynamic-code-analysis, cve-impact-rating, sri-ci-gate)
 - **EN drafts:** 4 у банку (`agents/cybershield-en/`), за W20 — 1 новий (`draft-management-plane-rce-support-panels.md`)
 - **Cross-training demos:** 0 — **третій тиждень поспіль без демо**
