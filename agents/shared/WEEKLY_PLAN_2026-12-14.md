@@ -7,7 +7,7 @@
 **Автор:** Хранитель 📚 (cron 1bb37701-4c7b-4252-b142-ec38fb6d9036).
 **Дедлайн тижня:** неділя 20.12.2026 18:00 GMT+3.
 **Статус:** план **виконуваний** — черга `agents/queue/2026-12-14-w21/` створена (6 `.task`), daily cron «📚 Lesson Author» (09:20 Europe/Kiev) забирає task-файли по черзі. Розбір попереднього тижня — §0.
-**🔧 Ремонт 13.12:** «📚 Lesson Author» падав **`error (6x)`**, «📚 Learning Progress Check» — **`error (3x)`**. Причина: у job-ів був зафіксований **`minimax-portal/MiniMax-M2.7`, який не зареєстрований** у `models.providers` (`model_not_found`), а fallback-и падали на `ENOTFOUND api.minimax.io`. Переведено на **`minimax-portal/MiniMax-M3.1-Flash`** (`openclaw cron edit <id> --model …`), перевірку запуску виконано вручну. **До цього черга стояла 3 дні з 1/6 виконаних.** ✅ **Фікс підтверджено о 20:14:** після перезапуску Lesson Author створив **lesson-114** (Радар, 60 КБ, усі секції: Мета / Що сталось / Розбір / ATT&CK / Sigma+Suricata / Лабораторія / Cross-refs / Висновок / Джерела) — **діри більше немає**, черга рухається. ⚠️ На момент цього запису technique-секція та `.done` для 02.radar ще дописуються тим самим run'ом. Створено генератор digest'ів `intel/digest/gen_kev_digest.py` — дайджест більше не залежить від мертвого NVD-фільтра.
+**🔧 Ремонт 13.12:** «📚 Lesson Author» падав **`error (6x)`**, «📚 Learning Progress Check» — **`error (3x)`**. Причина: у job-ів був зафіксований **`minimax-portal/MiniMax-M2.7`, який не зареєстрований** у `models.providers` (`model_not_found`), а fallback-и падали на `ENOTFOUND api.minimax.io`. Переведено на **`minimax-portal/MiniMax-M3.1-Flash`** (`openclaw cron edit <id> --model …`), перевірку запуску виконано вручну. **До цього черга стояла 3 дні з 1/6 виконаних.** ✅ **Фікс підтверджено о 20:16:** після перезапуску Lesson Author повністю відпрацював задачу 02.radar — створив **lesson-114** (Радар, 60 КБ, усі секції: Мета / Що сталось / Розбір / ATT&CK / Sigma+Suricata / Лабораторія / Cross-refs / Висновок / Джерела), **секцію 17** у `domain-attack-surface.md` (44 КБ) і маркер `02.radar.done`. **Цикл «черга → 1 lesson + 1 technique → .done» відновлено** — черга рухається. Створено генератор digest'ів `intel/digest/gen_kev_digest.py` — дайджест більше не залежить від мертвого NVD-фільтра.
 
 ---
 
@@ -123,8 +123,8 @@
 
 ## 5. 📊 Метрики прошлого тижня (оновлено 13.12)
 
-- **Lesson'ов сделано:** 6 из 6 запланированных (107–112, створено 23–25.11) — **але за 2 наступні тижні (30.11, 07.12) — 0 з 6**: черг не створено, планів немає. **Від початку W21: 2/6** — lesson-113 (Тень, 10.12) + **lesson-114 (Радар, 20:14 після ремонту cron'а)**; решта 4 розбереться з 09:20
-- **Techniques:** 6 из 6 (секції в exploit-dev-workflow, osint-shodanx, asset-inventory-baseline, dynamic-code-analysis, cve-impact-rating, sri-ci-gate)
+- **Lesson'ов сделано:** 6 из 6 запланированных (107–112, створено 23–25.11) — **але за 2 наступні тижні (30.11, 07.12) — 0 з 6**: черг не створено, планів немає. **Від початку W21: 2/6** — lesson-113 (Тень, 10.12) + **lesson-114 (Радар, 20:16 після ремонту cron'а, разом із technique-секцією 17 і .done)**; решта 4 розбереться з 09:20
+- **Techniques:** 6 из 6 (секції в exploit-dev-workflow, osint-shodanx, asset-inventory-baseline, dynamic-code-analysis, cve-impact-rating, sri-ci-gate); **у W21 додано ще 2** — exploit-dev-workflow (10.12, Тень) + **domain-attack-surface §17 (13.12, Радар)**
 - **EN drafts:** 4 у банку (`agents/cybershield-en/`), за W20 — 1 новий (`draft-management-plane-rce-support-panels.md`)
 - **Cross-training demos:** 0 — **третій тиждень поспіль без демо**
 - **Пропуски дедлайнов (оновлено 13.12):** 🆕 У KEV «due сьогодні» — **TeamCity CVE-2026-136858, FortiManager CVE-2026-147577, Windows CVE-2026-105519** (усі due 13.12), **Vite CVE-2026-140097 — due 14.12**; прострочених позицій **1 817**
